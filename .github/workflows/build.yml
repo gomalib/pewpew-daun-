@@ -2,21 +2,21 @@ name: Build Android APK
 
 on:
   push:
+    branches: [ "main", "master" ]
   workflow_dispatch:
 
 jobs:
   build:
     runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
+    container:
+      image: notfl3/cargo-apk:latest
 
-      - name: Build APK with cargo-quad-apk
-        run: |
-          docker run --rm \
-            -v "${{ github.workspace }}:/root/src" \
-            -w /root/src \
-            notfl3/cargo-apk \
-            sh -c "rustup update stable && cargo quad-apk build --release"
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Build APK
+        run: cargo quad-apk build --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
