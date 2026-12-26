@@ -19,7 +19,7 @@ jobs:
         run: |
           rustup update stable
           rustup default stable
-          rustup target add aarch64-linux-android armv7-linux-androideabi
+          rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
 
       - name: Build APK
         run: cargo quad-apk build --release
